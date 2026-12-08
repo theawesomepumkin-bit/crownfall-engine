@@ -1,0 +1,2011 @@
+{
+  "schema_version": "2.0.0",
+  "game": "Crownfall",
+  "edition": "v2.0 — Balanced Edition",
+  "total_cards": 225,
+  "sets": [
+    {
+      "set_number": 1,
+      "id": "governments",
+      "name": "Government & Entity Cards",
+      "category": "asymmetric_setup",
+      "total_cards": 6,
+      "unique_cards": 6,
+      "cards": [
+        {
+          "id": "gov_01_federal_republic",
+          "set_number": 1,
+          "set_id": "governments",
+          "card_type": "government",
+          "number": 1,
+          "name": "Federal Republic / Veteran Directorate",
+          "copies": 1,
+          "double_sided": true,
+          "is_non_state": false,
+          "regime_category": "republic",
+          "side_a": {
+            "name": "Federal Republic",
+            "setup": {
+              "text": "1 Crown + 1 Merchant card",
+              "starting_cards": [
+                { "faction": "crown", "count": 1 },
+                { "faction": "merchants", "count": 1 }
+              ]
+            },
+            "base_authority": 3,
+            "income": 2,
+            "ability": {
+              "name": "Term Limits",
+              "effect": "On Succession events, gain +2 Gold OR flip to Side B."
+            }
+          },
+          "evolution_trigger": {
+            "text": "Triggered by any Succession event OR by paying 5 Gold in Phase 3 with 4+ total buildings.",
+            "timing": "on_succession_event_or_phase_3",
+            "cost_gold": 5,
+            "event_triggers": ["Royal Succession", "Dynastic Succession"],
+            "condition_groups": [
+              [
+                { "metric": "gold", "operator": ">=", "value": 5 },
+                { "metric": "total_buildings", "operator": ">=", "value": 4 }
+              ]
+            ]
+          },
+          "side_b": {
+            "name": "Veteran Directorate",
+            "base_authority": 5,
+            "income": 3,
+            "ability": {
+              "name": "Experienced Cabinet",
+              "effect": "Once per round, ignore 1 excess Influence in any faction."
+            }
+          }
+        },
+        {
+          "id": "gov_02_imperial_sultanate",
+          "set_number": 1,
+          "set_id": "governments",
+          "card_type": "government",
+          "number": 2,
+          "name": "Imperial Sultanate / Sublime Caliphate",
+          "copies": 1,
+          "double_sided": true,
+          "is_non_state": false,
+          "regime_category": "sultanate",
+          "side_a": {
+            "name": "Imperial Sultanate",
+            "setup": {
+              "text": "1 Church + 1 Army card",
+              "starting_cards": [
+                { "faction": "church", "count": 1 },
+                { "faction": "army", "count": 1 }
+              ]
+            },
+            "base_authority": 4,
+            "income": 2,
+            "ability": {
+              "name": "Imperial Divan",
+              "effect": "Whenever you build a Crown card, gain +2 Gold."
+            }
+          },
+          "evolution_trigger": {
+            "text": "Flip at end of Phase 3 if Church Influence >= 4 AND Crown Authority >= 5.",
+            "timing": "end_of_phase_3",
+            "event_triggers": [],
+            "condition_groups": [
+              [
+                { "metric": "church_influence", "operator": ">=", "value": 4 },
+                { "metric": "crown_authority", "operator": ">=", "value": 5 }
+              ]
+            ]
+          },
+          "side_b": {
+            "name": "Sublime Caliphate",
+            "base_authority": 4,
+            "income": 1,
+            "ability": {
+              "name": "Sacred Legitimacy",
+              "effect": "Church Influence does not cause Instability until +3 over Authority."
+            }
+          }
+        },
+        {
+          "id": "gov_03_feudal_kingdom",
+          "set_number": 1,
+          "set_id": "governments",
+          "card_type": "government",
+          "number": 3,
+          "name": "Feudal Kingdom / Enlightened Absolutism",
+          "copies": 1,
+          "double_sided": true,
+          "is_non_state": false,
+          "regime_category": "monarchy",
+          "side_a": {
+            "name": "Feudal Kingdom",
+            "setup": {
+              "text": "1 Crown + 1 Army card",
+              "starting_cards": [
+                { "faction": "crown", "count": 1 },
+                { "faction": "army", "count": 1 }
+              ]
+            },
+            "base_authority": 4,
+            "income": 2,
+            "ability": {
+              "name": "Royal Demesne",
+              "effect": "Policy cards with Military tags cost 2 Gold less."
+            }
+          },
+          "evolution_trigger": {
+            "text": "Flip at end of Phase 3 if Crown Authority >= 6 AND Science Tags >= 2.",
+            "timing": "end_of_phase_3",
+            "event_triggers": [],
+            "condition_groups": [
+              [
+                { "metric": "crown_authority", "operator": ">=", "value": 6 },
+                { "metric": "science_tags", "operator": ">=", "value": 2 }
+              ]
+            ]
+          },
+          "side_b": {
+            "name": "Enlightened Absolutism",
+            "base_authority": 5,
+            "income": 2,
+            "ability": {
+              "name": "L'État, C'est Moi",
+              "effect": "Crown cards give +1 extra Authority; Sabotage on you gives -1 Influence."
+            }
+          }
+        },
+        {
+          "id": "gov_04_sacred_theocracy",
+          "set_number": 1,
+          "set_id": "governments",
+          "card_type": "government",
+          "number": 4,
+          "name": "Sacred Theocracy / Militant Synarchy",
+          "copies": 1,
+          "double_sided": true,
+          "is_non_state": false,
+          "regime_category": "theocracy",
+          "side_a": {
+            "name": "Sacred Theocracy",
+            "setup": {
+              "text": "2 Church cards",
+              "starting_cards": [
+                { "faction": "church", "count": 2 }
+              ]
+            },
+            "base_authority": 3,
+            "income": 2,
+            "ability": {
+              "name": "Divine Mandate",
+              "effect": "Up to twice per round, pay 2 Gold for +1 Crown Authority."
+            }
+          },
+          "evolution_trigger": {
+            "text": "Flip at end of Phase 3 if Church Influence >= 5 AND Army Influence >= 4.",
+            "timing": "end_of_phase_3",
+            "event_triggers": [],
+            "condition_groups": [
+              [
+                { "metric": "church_influence", "operator": ">=", "value": 5 },
+                { "metric": "army_influence", "operator": ">=", "value": 4 }
+              ]
+            ]
+          },
+          "side_b": {
+            "name": "Militant Synarchy",
+            "base_authority": 4,
+            "income": 1,
+            "ability": {
+              "name": "Holy Crusade",
+              "effect": "Church & Army combine Synergy counts; gain +2 VP per Piety/Military pair (Science tags score 0 VP)."
+            }
+          }
+        },
+        {
+          "id": "gov_05_mercenary_company",
+          "set_number": 1,
+          "set_id": "governments",
+          "card_type": "government",
+          "number": 5,
+          "name": "Mercenary Company / Black Banner Cartel",
+          "copies": 1,
+          "double_sided": true,
+          "is_non_state": true,
+          "regime_category": "non_state",
+          "side_a": {
+            "name": "Mercenary Company",
+            "setup": {
+              "text": "2 Army cards",
+              "starting_cards": [
+                { "faction": "army", "count": 2 }
+              ]
+            },
+            "base_authority": 3,
+            "income": 3,
+            "ability": {
+              "name": "Dogs of War",
+              "effect": "Whenever an opponent suffers a Disaster, gain +2 Gold (+3 Gold in 3P)."
+            }
+          },
+          "evolution_trigger": {
+            "text": "Flip at end of Phase 3 if Army Influence >= 5 AND Gold >= 10.",
+            "timing": "end_of_phase_3",
+            "event_triggers": [],
+            "condition_groups": [
+              [
+                { "metric": "army_influence", "operator": ">=", "value": 5 },
+                { "metric": "gold", "operator": ">=", "value": 10 }
+              ]
+            ]
+          },
+          "side_b": {
+            "name": "Black Banner Cartel",
+            "base_authority": 4,
+            "income": 4,
+            "ability": {
+              "name": "War Profiteers",
+              "effect": "Play Diplomacy Embargoes as free actions; gain +2 Gold when a rival builds Army."
+            }
+          }
+        },
+        {
+          "id": "gov_06_energy_and_trade_syndicate",
+          "set_number": 1,
+          "set_id": "governments",
+          "card_type": "government",
+          "number": 6,
+          "name": "Energy & Trade Syndicate / Transcontinental Monopoly",
+          "copies": 1,
+          "double_sided": true,
+          "is_non_state": true,
+          "regime_category": "non_state",
+          "side_a": {
+            "name": "Energy & Trade Syndicate",
+            "setup": {
+              "text": "2 Merchant cards",
+              "starting_cards": [
+                { "faction": "merchants", "count": 2 }
+              ]
+            },
+            "base_authority": 3,
+            "income": 4,
+            "ability": {
+              "name": "Corporate Charter",
+              "effect": "Once per round in Phase 4, pay 4 Gold to reduce 1 faction's Influence by 1."
+            }
+          },
+          "evolution_trigger": {
+            "text": "Flip at end of Phase 3 if Merchant Influence >= 5 AND Gold >= 12.",
+            "timing": "end_of_phase_3",
+            "event_triggers": [],
+            "condition_groups": [
+              [
+                { "metric": "merchant_influence", "operator": ">=", "value": 5 },
+                { "metric": "gold", "operator": ">=", "value": 12 }
+              ]
+            ]
+          },
+          "side_b": {
+            "name": "Transcontinental Monopoly",
+            "base_authority": 4,
+            "income": 5,
+            "ability": {
+              "name": "Too Big to Fail",
+              "effect": "Merchant Instability threshold is +2 higher; -2 VP per Army card in your Base."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "set_number": 2,
+      "id": "traits",
+      "name": "Specialty & Trait Cards",
+      "category": "asymmetric_setup",
+      "total_cards": 6,
+      "unique_cards": 6,
+      "cards": [
+        {
+          "id": "trait_01_seafarers",
+          "set_number": 2,
+          "set_id": "traits",
+          "card_type": "trait",
+          "number": 1,
+          "name": "Seafarers",
+          "copies": 1,
+          "starting_bonus": {
+            "text": "+1 Trade Tag, +2 Gold",
+            "gold": 2,
+            "tags": ["Trade"],
+            "extra_sabotage_cards": 0
+          },
+          "tags": ["Trade"],
+          "effect": "Gain +1 Gold per Trade Tag during Phase 4. Once per game, swap 1 card in your Base with the top card of the Merchant Deck."
+        },
+        {
+          "id": "trait_02_master_traders",
+          "set_number": 2,
+          "set_id": "traits",
+          "card_type": "trait",
+          "number": 2,
+          "name": "Master Traders",
+          "copies": 1,
+          "starting_bonus": {
+            "text": "+1 Trade Tag, +3 Gold",
+            "gold": 3,
+            "tags": ["Trade"],
+            "extra_sabotage_cards": 0
+          },
+          "tags": ["Trade"],
+          "effect": "Fixed Diplomacy resource swaps grant you +2 bonus Gold. You may discard a Diplomacy card for 4 Gold instead of 3."
+        },
+        {
+          "id": "trait_03_standing_warriors",
+          "set_number": 2,
+          "set_id": "traits",
+          "card_type": "trait",
+          "number": 3,
+          "name": "Standing Warriors",
+          "copies": 1,
+          "starting_bonus": {
+            "text": "+1 Military Tag",
+            "gold": 0,
+            "tags": ["Military"],
+            "extra_sabotage_cards": 0
+          },
+          "tags": ["Military"],
+          "effect": "Whenever an Army Disaster triggers on your Base, reduce Instability gained by 2 and destroy 1 fewer card."
+        },
+        {
+          "id": "trait_04_royal_scholars",
+          "set_number": 2,
+          "set_id": "traits",
+          "card_type": "trait",
+          "number": 4,
+          "name": "Royal Scholars",
+          "copies": 1,
+          "starting_bonus": {
+            "text": "+1 Science Tag",
+            "gold": 0,
+            "tags": ["Science"],
+            "extra_sabotage_cards": 0
+          },
+          "tags": ["Science"],
+          "effect": "Policy cards requiring Science tags grant +2 bonus VP. If a Church Disaster would destroy your Science cards, pay 3 Gold to save one."
+        },
+        {
+          "id": "trait_05_grand_architects",
+          "set_number": 2,
+          "set_id": "traits",
+          "card_type": "trait",
+          "number": 5,
+          "name": "Grand Architects",
+          "copies": 1,
+          "starting_bonus": {
+            "text": "+2 Gold",
+            "gold": 2,
+            "tags": [],
+            "extra_sabotage_cards": 0
+          },
+          "tags": [],
+          "effect": "The first building card you draw each round grants +1 permanent VP token. Tier III Synergy bonuses trigger at 2 buildings instead of 3 for one chosen faction."
+        },
+        {
+          "id": "trait_06_shadow_diplomats",
+          "set_number": 2,
+          "set_id": "traits",
+          "card_type": "trait",
+          "number": 6,
+          "name": "Shadow Diplomats",
+          "copies": 1,
+          "starting_bonus": {
+            "text": "+1 Extra Sabotage Card",
+            "gold": 0,
+            "tags": [],
+            "extra_sabotage_cards": 1
+          },
+          "tags": [],
+          "effect": "During Phase 5 (Closed-Eyes Meddling), you may plant 2 cards instead of 1 (across one or two opponents; 4–5P only, or draw +1 card in 3P)."
+        }
+      ]
+    },
+    {
+      "set_number": 3,
+      "id": "secret_objectives",
+      "name": "Secret Objective Cards",
+      "category": "asymmetric_setup",
+      "total_cards": 8,
+      "unique_cards": 8,
+      "cards": [
+        {
+          "id": "obj_01_merchant_prince",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 1,
+          "name": "Merchant Prince",
+          "copies": 1,
+          "vp": {
+            "formula": "min(21, 3 * trade_tags)",
+            "max_vp": 21
+          },
+          "effect": "Score +3 VP for every Trade Tag across your Base and scored Policy cards (maximum 21 VP)."
+        },
+        {
+          "id": "obj_02_enlightened_patron",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 2,
+          "name": "Enlightened Patron",
+          "copies": 1,
+          "vp": {
+            "formula": "min(20, 4 * science_tags) // (2 if suffered_church_disaster else 1)",
+            "max_vp": 20
+          },
+          "effect": "Score +4 VP for every Science Tag across your Base and scored Policy cards (maximum 20 VP; halved if you suffered a Church Disaster)."
+        },
+        {
+          "id": "obj_03_iron_hegemon",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 3,
+          "name": "Iron Hegemon",
+          "copies": 1,
+          "vp": {
+            "formula": "4 * base_military_tags + (6 if strictly_highest_army_influence else 0)",
+            "max_vp": null
+          },
+          "effect": "Score +4 VP for every Military Tag in your Base, plus +6 VP if your Army Influence is higher than every other player's."
+        },
+        {
+          "id": "obj_04_master_of_equilibrium",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 4,
+          "name": "Master of Equilibrium",
+          "copies": 1,
+          "vp": {
+            "formula": "16 if (instability <= 2 and church_inf >= 3 and merchant_inf >= 3 and army_inf >= 3) else 0",
+            "max_vp": 16
+          },
+          "effect": "Score +16 VP if you end the game with 2 or fewer Instability Tokens and all three non-Crown factions at Influence 3 or higher."
+        },
+        {
+          "id": "obj_05_pious_sovereign",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 5,
+          "name": "Pious Sovereign",
+          "copies": 1,
+          "vp": {
+            "formula": "4 * base_piety_tags + (5 if church_buildings >= 3 else 0)",
+            "max_vp": null
+          },
+          "effect": "Score +4 VP for every Piety Tag in your Base, plus +5 VP if your Church has 3+ buildings."
+        },
+        {
+          "id": "obj_06_absolute_autocrat",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 6,
+          "name": "Absolute Autocrat",
+          "copies": 1,
+          "vp": {
+            "formula": "3 * max(0, crown_authority - max(church_inf, merchant_inf, army_inf))",
+            "max_vp": null
+          },
+          "effect": "Score +3 VP for every point by which your Crown Authority exceeds your highest non-Crown faction's Influence."
+        },
+        {
+          "id": "obj_07_shadow_puppeteer",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 7,
+          "name": "Shadow Puppeteer",
+          "copies": 1,
+          "vp": {
+            "formula": "5 * sabotage_cards_in_opponents_bases",
+            "max_vp": null
+          },
+          "effect": "Score +5 VP for every Sabotage card currently sitting in opponents' Bases at the end of the game."
+        },
+        {
+          "id": "obj_08_cosmopolitan_republic",
+          "set_number": 3,
+          "set_id": "secret_objectives",
+          "card_type": "secret_objective",
+          "number": 8,
+          "name": "Cosmopolitan Republic",
+          "copies": 1,
+          "vp": {
+            "formula": "(15 if has_science_trade_military_piety else 0) + 3 * active_diplomacy_treaties",
+            "max_vp": null
+          },
+          "effect": "Score +15 VP if you have at least 1 Science, 1 Trade, 1 Military, and 1 Piety tag, plus +3 VP per active Diplomacy Treaty."
+        }
+      ]
+    },
+    {
+      "set_number": 4,
+      "id": "crown_deck",
+      "name": "The Crown Deck",
+      "category": "faction_deck",
+      "faction": "crown",
+      "total_cards": 28,
+      "unique_cards": 10,
+      "cards": [
+        {
+          "id": "crown_asset_01_royal_palace",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Royal Palace",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 3,
+          "influence": 0,
+          "income": 2,
+          "tags": ["Civic"],
+          "vp": 3,
+          "effect": "Increases all faction Instability thresholds by +1 while in play."
+        },
+        {
+          "id": "crown_asset_02_imperial_chancery",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Imperial Chancery",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 2,
+          "influence": 0,
+          "income": 1,
+          "tags": ["Civic"],
+          "vp": 2,
+          "effect": "When drawn, draw 1 extra Policy card and keep 1."
+        },
+        {
+          "id": "crown_asset_03_taxation_bureau",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Taxation Bureau",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 1,
+          "influence": 0,
+          "income": 3,
+          "tags": ["Civic"],
+          "vp": 1,
+          "effect": "Gain +1 Gold for each active faction with Influence >= 3."
+        },
+        {
+          "id": "crown_asset_04_crown_high_court",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Crown High Court",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 2,
+          "influence": 0,
+          "income": 1,
+          "tags": ["Civic", "Science"],
+          "vp": 2,
+          "effect": "When planted with a Sabotage card, immediately discard 1 Sabotage card from your Base."
+        },
+        {
+          "id": "crown_asset_05_royal_mint",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Royal Mint",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 1,
+          "influence": 0,
+          "income": 3,
+          "tags": ["Trade"],
+          "vp": 2,
+          "effect": "Gain +3 Gold immediately when built."
+        },
+        {
+          "id": "crown_asset_06_secret_police_hq",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Secret Police HQ",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 2,
+          "influence": 0,
+          "income": 0,
+          "tags": ["Military"],
+          "vp": 1,
+          "effect": "Peek at 1 face-down Sabotage card planted on you before reveal; you may bounce it to an adjacent player."
+        },
+        {
+          "id": "crown_asset_07_dynastic_monument",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_asset",
+          "faction": "crown",
+          "name": "Dynastic Monument",
+          "copies": 2,
+          "cost": { "gold": 0 },
+          "authority": 3,
+          "influence": 0,
+          "income": 1,
+          "tags": ["Civic", "Piety"],
+          "vp": 4,
+          "effect": "Counts as both a Crown and Church building for Synergy Tiers."
+        },
+        {
+          "id": "crown_disaster_01_succession_crisis",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_disaster",
+          "faction": "crown",
+          "name": "Succession Crisis",
+          "copies": 2,
+          "threshold": {
+            "text": "Crown Authority >= 9",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 9 }
+            ]
+          },
+          "effect": "Gain 2 Instability Tokens. Discard 1 Crown card of your choice; all non-Crown factions gain +1 temporary Influence this round."
+        },
+        {
+          "id": "crown_disaster_02_decadent_court",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_disaster",
+          "faction": "crown",
+          "name": "Decadent Court",
+          "copies": 2,
+          "threshold": {
+            "text": "Crown Authority >= 8 AND Gold >= 10",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 8 },
+              { "metric": "gold", "operator": ">=", "value": 10 }
+            ]
+          },
+          "effect": "Lose half your Gold (rounded down) and gain 1 Instability Token."
+        },
+        {
+          "id": "crown_disaster_03_peasant_bread_riots",
+          "set_number": 4,
+          "set_id": "crown_deck",
+          "card_type": "faction_disaster",
+          "faction": "crown",
+          "name": "Peasant Bread Riots",
+          "copies": 2,
+          "threshold": {
+            "text": "Crown Authority >= 8 AND Income >= 8",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 8 },
+              { "metric": "income", "operator": ">=", "value": 8 }
+            ]
+          },
+          "effect": "Gain 2 Instability Tokens and skip your Income collection this round."
+        }
+      ]
+    },
+    {
+      "set_number": 5,
+      "id": "church_deck",
+      "name": "The Church Deck",
+      "category": "faction_deck",
+      "faction": "church",
+      "total_cards": 28,
+      "unique_cards": 9,
+      "cards": [
+        {
+          "id": "church_asset_01_neighborhood_mosque_chapel",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_asset",
+          "faction": "church",
+          "name": "Neighborhood Mosque / Chapel",
+          "copies": 5,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 1,
+          "income": 1,
+          "tags": ["Piety"],
+          "vp": 1,
+          "effect": "Safe, low-Influence foundation building."
+        },
+        {
+          "id": "church_asset_02_grand_friday_mosque_cathedral",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_asset",
+          "faction": "church",
+          "name": "Grand Friday Mosque / Cathedral",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 3,
+          "income": 2,
+          "tags": ["Piety"],
+          "vp": 3,
+          "effect": "High Influence spike! If you already control 2+ Church buildings, gain +3 VP."
+        },
+        {
+          "id": "church_asset_03_madrasa_theological_seminary",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_asset",
+          "faction": "church",
+          "name": "Madrasa / Theological Seminary",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 1,
+          "tags": ["Piety", "Science"],
+          "vp": 2,
+          "effect": "Provides rare Science synergy inside the Church column."
+        },
+        {
+          "id": "church_asset_04_charitable_waqf_abbey",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_asset",
+          "faction": "church",
+          "name": "Charitable Waqf / Abbey",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 1,
+          "income": 2,
+          "tags": ["Piety", "Civic"],
+          "vp": 2,
+          "effect": "Remove 1 Instability Token immediately when built."
+        },
+        {
+          "id": "church_asset_05_pilgrimage_shrine",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_asset",
+          "faction": "church",
+          "name": "Pilgrimage Shrine",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 2,
+          "tags": ["Piety", "Trade"],
+          "vp": 2,
+          "effect": "Gain +1 Gold whenever any player draws from the Church Deck."
+        },
+        {
+          "id": "church_asset_06_morality_tribunal",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_asset",
+          "faction": "church",
+          "name": "Morality Tribunal",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 3,
+          "income": 1,
+          "tags": ["Piety"],
+          "vp": 2,
+          "effect": "When built, you may destroy 1 Sabotage card in your Base OR 1 Science tag to gain +3 VP."
+        },
+        {
+          "id": "church_disaster_01_theocratic_uprising",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_disaster",
+          "faction": "church",
+          "name": "Theocratic Uprising",
+          "copies": 3,
+          "threshold": {
+            "text": "Church Influence >= 6",
+            "conditions": [
+              { "metric": "church_influence", "operator": ">=", "value": 6 }
+            ]
+          },
+          "effect": "Purge of Reason: Destroy 1 Science-tagged card in your Base at the start of every round until Church Influence drops below 6. Gain 2 Instability Tokens."
+        },
+        {
+          "id": "church_disaster_02_heresy_schism",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_disaster",
+          "faction": "church",
+          "name": "Heresy Schism",
+          "copies": 2,
+          "threshold": {
+            "text": "Church Influence >= 5",
+            "conditions": [
+              { "metric": "church_influence", "operator": ">=", "value": 5 }
+            ]
+          },
+          "effect": "Gain 2 Instability Tokens. Discard 1 Church building and lose 3 Gold."
+        },
+        {
+          "id": "church_disaster_03_iconoclast_riot",
+          "set_number": 5,
+          "set_id": "church_deck",
+          "card_type": "faction_disaster",
+          "faction": "church",
+          "name": "Iconoclast Riot",
+          "copies": 1,
+          "threshold": {
+            "text": "Church Influence >= 7",
+            "conditions": [
+              { "metric": "church_influence", "operator": ">=", "value": 7 }
+            ]
+          },
+          "effect": "Destroy your highest-VP Policy card and gain 2 Instability Tokens."
+        }
+      ]
+    },
+    {
+      "set_number": 6,
+      "id": "merchant_deck",
+      "name": "The Merchant Guilds Deck",
+      "category": "faction_deck",
+      "faction": "merchants",
+      "total_cards": 28,
+      "unique_cards": 9,
+      "cards": [
+        {
+          "id": "merchant_asset_01_caravanserai_trade_post",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_asset",
+          "faction": "merchants",
+          "name": "Caravanserai / Trade Post",
+          "copies": 5,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 1,
+          "income": 2,
+          "tags": ["Trade"],
+          "vp": 1,
+          "effect": "Gain +1 Gold immediately when built."
+        },
+        {
+          "id": "merchant_asset_02_grand_bazaar_stock_exchange",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_asset",
+          "faction": "merchants",
+          "name": "Grand Bazaar / Stock Exchange",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 3,
+          "income": 4,
+          "tags": ["Trade"],
+          "vp": 3,
+          "effect": "Huge income engine with dangerous Influence spike."
+        },
+        {
+          "id": "merchant_asset_03_maritime_shipyard",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_asset",
+          "faction": "merchants",
+          "name": "Maritime Shipyard",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 2,
+          "tags": ["Trade", "Military"],
+          "vp": 2,
+          "effect": "Counts as a Trade Route for Secret Objectives."
+        },
+        {
+          "id": "merchant_asset_04_merchant_banking_house",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_asset",
+          "faction": "merchants",
+          "name": "Merchant Banking House",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 3,
+          "tags": ["Trade"],
+          "vp": 2,
+          "effect": "You may pay 4 Gold at any time to draw 1 Policy card."
+        },
+        {
+          "id": "merchant_asset_05_spice_and_silk_guildhall",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_asset",
+          "faction": "merchants",
+          "name": "Spice & Silk Guildhall",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 3,
+          "tags": ["Trade"],
+          "vp": 3,
+          "effect": "Gain +2 Gold for every active Diplomacy Treaty you hold."
+        },
+        {
+          "id": "merchant_asset_06_private_printing_press",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_asset",
+          "faction": "merchants",
+          "name": "Private Printing Press",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 3,
+          "income": 1,
+          "tags": ["Trade", "Science"],
+          "vp": 2,
+          "effect": "Look at the top 3 cards of any 1 Faction Deck and rearrange them."
+        },
+        {
+          "id": "merchant_disaster_01_speculative_bubble_burst",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_disaster",
+          "faction": "merchants",
+          "name": "Speculative Bubble Burst",
+          "copies": 3,
+          "threshold": {
+            "text": "Merchant Influence >= 6",
+            "conditions": [
+              { "metric": "merchant_influence", "operator": ">=", "value": 6 }
+            ]
+          },
+          "effect": "Lose all Gold in your treasury (up to 10 Gold) and gain 2 Instability Tokens."
+        },
+        {
+          "id": "merchant_disaster_02_guild_price_fixing_strike",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_disaster",
+          "faction": "merchants",
+          "name": "Guild Price-Fixing Strike",
+          "copies": 2,
+          "threshold": {
+            "text": "Merchant Influence >= 5",
+            "conditions": [
+              { "metric": "merchant_influence", "operator": ">=", "value": 5 }
+            ]
+          },
+          "effect": "Gain 1 Instability Token. Your Merchant buildings produce 0 Income for the next 2 rounds."
+        },
+        {
+          "id": "merchant_disaster_03_oligarchic_hostile_takeover",
+          "set_number": 6,
+          "set_id": "merchant_deck",
+          "card_type": "faction_disaster",
+          "faction": "merchants",
+          "name": "Oligarchic Hostile Takeover",
+          "copies": 1,
+          "threshold": {
+            "text": "Merchant Influence >= 7",
+            "conditions": [
+              { "metric": "merchant_influence", "operator": ">=", "value": 7 }
+            ]
+          },
+          "effect": "Discard 1 Crown card from your Base and gain 2 Instability Tokens."
+        }
+      ]
+    },
+    {
+      "set_number": 7,
+      "id": "army_deck",
+      "name": "The Army Deck",
+      "category": "faction_deck",
+      "faction": "army",
+      "total_cards": 28,
+      "unique_cards": 9,
+      "cards": [
+        {
+          "id": "army_asset_01_frontier_garrison",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_asset",
+          "faction": "army",
+          "name": "Frontier Garrison",
+          "copies": 5,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 1,
+          "income": 0,
+          "tags": ["Military"],
+          "vp": 1,
+          "effect": "Protects you from Border War Global Events."
+        },
+        {
+          "id": "army_asset_02_conscript_barracks",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_asset",
+          "faction": "army",
+          "name": "Conscript Barracks",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 1,
+          "tags": ["Military"],
+          "vp": 1,
+          "effect": "When built, force each adjacent neighbor to pay 1 Gold or gain 1 Instability."
+        },
+        {
+          "id": "army_asset_03_artillery_foundry",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_asset",
+          "faction": "army",
+          "name": "Artillery Foundry",
+          "copies": 4,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 1,
+          "tags": ["Military", "Science"],
+          "vp": 2,
+          "effect": "High-tech military asset; grants +1 Science tag."
+        },
+        {
+          "id": "army_asset_04_elite_praetorian_guard",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_asset",
+          "faction": "army",
+          "name": "Elite Praetorian Guard",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 3,
+          "income": -1,
+          "tags": ["Military"],
+          "vp": 2,
+          "effect": "+1 Crown Authority, but dangerously inflates Army Influence by +3."
+        },
+        {
+          "id": "army_asset_05_naval_arsenal",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_asset",
+          "faction": "army",
+          "name": "Naval Arsenal",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 2,
+          "income": 1,
+          "tags": ["Military", "Trade"],
+          "vp": 3,
+          "effect": "Protects your Trade routes from opponent Embargoes."
+        },
+        {
+          "id": "army_asset_06_imperial_war_academy",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_asset",
+          "faction": "army",
+          "name": "Imperial War Academy",
+          "copies": 3,
+          "cost": { "gold": 0 },
+          "authority": 0,
+          "influence": 3,
+          "income": 0,
+          "tags": ["Military", "Science"],
+          "vp": 3,
+          "effect": "Policy cards with Military tags grant +3 bonus VP."
+        },
+        {
+          "id": "army_disaster_01_military_coup_detat",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_disaster",
+          "faction": "army",
+          "name": "Military Coup d'État",
+          "copies": 3,
+          "threshold": {
+            "text": "Army Influence >= 5",
+            "conditions": [
+              { "metric": "army_influence", "operator": ">=", "value": 5 }
+            ]
+          },
+          "effect": "Scaling Severity: Gain 1 Instability Token for every 3 Army Influence you currently have (rounded up, max 3), and discard 1 Crown card of your choice!"
+        },
+        {
+          "id": "army_disaster_02_mutiny_of_the_unpaid",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_disaster",
+          "faction": "army",
+          "name": "Mutiny of the Unpaid",
+          "copies": 2,
+          "threshold": {
+            "text": "Army Influence >= 5 AND Gold <= 3",
+            "conditions": [
+              { "metric": "army_influence", "operator": ">=", "value": 5 },
+              { "metric": "gold", "operator": "<=", "value": 3 }
+            ]
+          },
+          "effect": "Soldiers loot the treasury: lose 4 Gold, destroy 1 Merchant card, and gain 2 Instability Tokens."
+        },
+        {
+          "id": "army_disaster_03_generalissimo_junta",
+          "set_number": 7,
+          "set_id": "army_deck",
+          "card_type": "faction_disaster",
+          "faction": "army",
+          "name": "Generalissimo Junta",
+          "copies": 1,
+          "threshold": {
+            "text": "Army Influence >= 7",
+            "conditions": [
+              { "metric": "army_influence", "operator": ">=", "value": 7 }
+            ]
+          },
+          "effect": "Flip your Government card to a locked Military Junta (Base Authority becomes 2 for the rest of the game) and gain 2 Instability Tokens."
+        }
+      ]
+    },
+    {
+      "set_number": 8,
+      "id": "policy_deck",
+      "name": "Policy & Agenda Hand Deck",
+      "category": "shared_deck",
+      "total_cards": 45,
+      "unique_cards": 15,
+      "cards": [
+        {
+          "id": "policy_01_concordat_of_faith_and_crown",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 1,
+          "name": "Concordat of Faith & Crown",
+          "copies": 3,
+          "threshold": {
+            "text": "Church Inf >= 4 AND Crown Auth >= 4",
+            "conditions": [
+              { "metric": "church_influence", "operator": ">=", "value": 4 },
+              { "metric": "crown_authority", "operator": ">=", "value": 4 }
+            ]
+          },
+          "cost": {
+            "gold": 4,
+            "text": "4g (Free: Grand Mosque)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["church_asset_02_grand_friday_mosque_cathedral"],
+              "text": "Free: Grand Mosque"
+            }
+          },
+          "tags": ["Piety"],
+          "vp": 6,
+          "effect": "Remove 1 Instability Token. Gain +1 Piety Tag."
+        },
+        {
+          "id": "policy_02_charter_of_free_commerce",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 2,
+          "name": "Charter of Free Commerce",
+          "copies": 3,
+          "threshold": {
+            "text": "Merchant Inf >= 4 AND Army Inf <= 3",
+            "conditions": [
+              { "metric": "merchant_influence", "operator": ">=", "value": 4 },
+              { "metric": "army_influence", "operator": "<=", "value": 3 }
+            ]
+          },
+          "cost": {
+            "gold": 4,
+            "text": "4g (Free: Grand Bazaar)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["merchant_asset_02_grand_bazaar_stock_exchange"],
+              "text": "Free: Grand Bazaar"
+            }
+          },
+          "tags": ["Trade"],
+          "vp": 6,
+          "effect": "Gain +4 Gold and +1 Trade Tag."
+        },
+        {
+          "id": "policy_03_universal_conscription",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 3,
+          "name": "Universal Conscription",
+          "copies": 3,
+          "threshold": {
+            "text": "Army Inf >= 4 AND Merchant Inf <= 3",
+            "conditions": [
+              { "metric": "army_influence", "operator": ">=", "value": 4 },
+              { "metric": "merchant_influence", "operator": "<=", "value": 3 }
+            ]
+          },
+          "cost": {
+            "gold": 3,
+            "text": "3g (Free: Conscript Barracks)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["army_asset_02_conscript_barracks"],
+              "text": "Free: Conscript Barracks"
+            }
+          },
+          "tags": ["Military", "Military"],
+          "vp": 5,
+          "effect": "Gain +2 Military Tags. Opponents cannot target you with Embargoes."
+        },
+        {
+          "id": "policy_04_royal_academy_of_sciences",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 4,
+          "name": "Royal Academy of Sciences",
+          "copies": 3,
+          "threshold": {
+            "text": "Crown Auth >= 4 AND Church Inf <= 3",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 4 },
+              { "metric": "church_influence", "operator": "<=", "value": 3 }
+            ]
+          },
+          "cost": {
+            "gold": 5,
+            "text": "5g (Free: Madrasa or Press)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": [
+                "church_asset_03_madrasa_theological_seminary",
+                "merchant_asset_06_private_printing_press"
+              ],
+              "text": "Free: Madrasa or Press"
+            }
+          },
+          "tags": ["Science", "Science"],
+          "vp": 7,
+          "effect": "Gain +2 Science Tags. Draw 2 Policy cards."
+        },
+        {
+          "id": "policy_05_secular_constitution",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 5,
+          "name": "Secular Constitution",
+          "copies": 3,
+          "threshold": {
+            "text": "Crown Auth >= 5 AND Church Inf <= 2",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 5 },
+              { "metric": "church_influence", "operator": "<=", "value": 2 }
+            ]
+          },
+          "cost": {
+            "gold": 5,
+            "text": "5g (Free: Crown High Court)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["crown_asset_04_crown_high_court"],
+              "text": "Free: Crown High Court"
+            }
+          },
+          "tags": ["Science", "Science"],
+          "vp": 8,
+          "effect": "Gain +2 Science Tags and +1 Authority."
+        },
+        {
+          "id": "policy_06_holy_crusade_mandate",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 6,
+          "name": "Holy Crusade Mandate",
+          "copies": 3,
+          "threshold": {
+            "text": "Church Inf >= 5 AND Army Inf >= 4",
+            "conditions": [
+              { "metric": "church_influence", "operator": ">=", "value": 5 },
+              { "metric": "army_influence", "operator": ">=", "value": 4 }
+            ]
+          },
+          "cost": {
+            "gold": 4,
+            "text": "4g (Free: Morality Tribunal)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["church_asset_06_morality_tribunal"],
+              "text": "Free: Morality Tribunal"
+            }
+          },
+          "tags": ["Piety", "Military"],
+          "vp": 8,
+          "effect": "Gain +1 Piety and +1 Military Tag; force each adjacent neighbor to gain 1 Instability."
+        },
+        {
+          "id": "policy_07_mercantile_republic_act",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 7,
+          "name": "Mercantile Republic Act",
+          "copies": 3,
+          "threshold": {
+            "text": "Merchant Inf >= 5 AND Crown Auth >= 4",
+            "conditions": [
+              { "metric": "merchant_influence", "operator": ">=", "value": 5 },
+              { "metric": "crown_authority", "operator": ">=", "value": 4 }
+            ]
+          },
+          "cost": {
+            "gold": 5,
+            "text": "5g (Free: Banking House)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["merchant_asset_04_merchant_banking_house"],
+              "text": "Free: Banking House"
+            }
+          },
+          "tags": [],
+          "vp": 7,
+          "effect": "Gain +2 Gold per round for the rest of the game."
+        },
+        {
+          "id": "policy_08_state_monopoly_decree",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 8,
+          "name": "State Monopoly Decree",
+          "copies": 3,
+          "threshold": {
+            "text": "Crown Auth >= 4 AND Merchant Inf <= 2",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 4 },
+              { "metric": "merchant_influence", "operator": "<=", "value": 2 }
+            ]
+          },
+          "cost": {
+            "gold": 3,
+            "text": "3g (Free: Taxation Bureau)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["crown_asset_03_taxation_bureau"],
+              "text": "Free: Taxation Bureau"
+            }
+          },
+          "tags": [],
+          "vp": 5,
+          "effect": "Gain +6 Gold immediately."
+        },
+        {
+          "id": "policy_09_printing_and_enlightenment",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 9,
+          "name": "Printing & Enlightenment",
+          "copies": 3,
+          "threshold": {
+            "text": "Science Tags >= 2 AND Church Inf <= 4",
+            "conditions": [
+              { "metric": "science_tags", "operator": ">=", "value": 2 },
+              { "metric": "church_influence", "operator": "<=", "value": 4 }
+            ]
+          },
+          "cost": {
+            "gold": 4,
+            "text": "4g (Free: Private Press)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["merchant_asset_06_private_printing_press"],
+              "text": "Free: Private Press"
+            }
+          },
+          "tags": ["Science", "Science"],
+          "vp": 7,
+          "effect": "Gain +2 Science Tags; +2 VP per Science Tag at game end."
+        },
+        {
+          "id": "policy_10_praetorian_purges",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 10,
+          "name": "Praetorian Purges",
+          "copies": 3,
+          "threshold": {
+            "text": "Army Inf >= 5 AND Crown Auth <= 4",
+            "conditions": [
+              { "metric": "army_influence", "operator": ">=", "value": 5 },
+              { "metric": "crown_authority", "operator": "<=", "value": 4 }
+            ]
+          },
+          "cost": {
+            "gold": 3,
+            "text": "3g (Free: Praetorian Guard)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["army_asset_04_elite_praetorian_guard"],
+              "text": "Free: Praetorian Guard"
+            }
+          },
+          "tags": [],
+          "vp": 6,
+          "effect": "Destroy up to 2 Sabotage cards in your Base; gain 1 Instability."
+        },
+        {
+          "id": "policy_11_grand_infrastructure_plan",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 11,
+          "name": "Grand Infrastructure Plan",
+          "copies": 3,
+          "threshold": {
+            "text": "Merchant Inf >= 3 AND Army Inf >= 3",
+            "conditions": [
+              { "metric": "merchant_influence", "operator": ">=", "value": 3 },
+              { "metric": "army_influence", "operator": ">=", "value": 3 }
+            ]
+          },
+          "cost": {
+            "gold": 5,
+            "text": "5g (Free: Artillery Foundry)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["army_asset_03_artillery_foundry"],
+              "text": "Free: Artillery Foundry"
+            }
+          },
+          "tags": ["Trade", "Military"],
+          "vp": 6,
+          "effect": "Gain +1 Authority, +1 Trade Tag, and +1 Military Tag."
+        },
+        {
+          "id": "policy_12_divine_right_of_kings",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 12,
+          "name": "Divine Right of Kings",
+          "copies": 3,
+          "threshold": {
+            "text": "Crown Auth >= 5 AND Church Inf >= 4",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 5 },
+              { "metric": "church_influence", "operator": ">=", "value": 4 }
+            ]
+          },
+          "cost": {
+            "gold": 7,
+            "text": "7g (-4g: Dynastic Monument)",
+            "chain_discount": {
+              "type": "discount",
+              "discount_amount_gold": 4,
+              "discounted_cost_gold": 3,
+              "building_ids": ["crown_asset_07_dynastic_monument"],
+              "text": "-4g: Dynastic Monument"
+            }
+          },
+          "tags": [],
+          "vp": 8,
+          "effect": "Gain +2 Crown Authority; immune to Succession Crisis disasters."
+        },
+        {
+          "id": "policy_13_shadow_intelligence_network",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 13,
+          "name": "Shadow Intelligence Network",
+          "copies": 3,
+          "threshold": {
+            "text": "Crown Auth >= 3 AND Merchant Inf >= 3",
+            "conditions": [
+              { "metric": "crown_authority", "operator": ">=", "value": 3 },
+              { "metric": "merchant_influence", "operator": ">=", "value": 3 }
+            ]
+          },
+          "cost": {
+            "gold": 3,
+            "text": "3g (Free: Secret Police HQ)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["crown_asset_06_secret_police_hq"],
+              "text": "Free: Secret Police HQ"
+            }
+          },
+          "tags": [],
+          "vp": 5,
+          "effect": "Draw 2 Sabotage cards; you may plant 1 face-down immediately."
+        },
+        {
+          "id": "policy_14_golden_age_of_synthesis",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 14,
+          "name": "Golden Age of Synthesis",
+          "copies": 3,
+          "threshold": {
+            "text": "All 3 Factions between Inf 3 and 5",
+            "conditions": [
+              { "metric": "church_influence", "operator": ">=", "value": 3 },
+              { "metric": "church_influence", "operator": "<=", "value": 5 },
+              { "metric": "merchant_influence", "operator": ">=", "value": 3 },
+              { "metric": "merchant_influence", "operator": "<=", "value": 5 },
+              { "metric": "army_influence", "operator": ">=", "value": 3 },
+              { "metric": "army_influence", "operator": "<=", "value": 5 }
+            ]
+          },
+          "cost": {
+            "gold": 5,
+            "text": "5g (Free: Royal Palace)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["crown_asset_01_royal_palace"],
+              "text": "Free: Royal Palace"
+            }
+          },
+          "tags": ["Any"],
+          "vp": 13,
+          "effect": "Remove 2 Instability Tokens and gain +1 of any Tag."
+        },
+        {
+          "id": "policy_15_martial_law",
+          "set_number": 8,
+          "set_id": "policy_deck",
+          "card_type": "policy",
+          "number": 15,
+          "name": "Martial Law",
+          "copies": 3,
+          "threshold": {
+            "text": "Army Inf >= 6",
+            "conditions": [
+              { "metric": "army_influence", "operator": ">=", "value": 6 }
+            ]
+          },
+          "cost": {
+            "gold": 2,
+            "text": "2g (Free: War Academy)",
+            "chain_discount": {
+              "type": "free",
+              "discounted_cost_gold": 0,
+              "building_ids": ["army_asset_06_imperial_war_academy"],
+              "text": "Free: War Academy"
+            }
+          },
+          "tags": [],
+          "vp": 5,
+          "effect": "Ignore all Unstable Equilibrium checks this round; gain 1 Instability."
+        }
+      ]
+    },
+    {
+      "set_number": 9,
+      "id": "sabotage_deck",
+      "name": "Covert Sabotage (\"Meddling\") Deck",
+      "category": "shared_deck",
+      "total_cards": 24,
+      "unique_cards": 8,
+      "cards": [
+        {
+          "id": "sabotage_01_zealot_pamphleteers",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 1,
+          "name": "Zealot Pamphleteers",
+          "copies": 3,
+          "target_column": "Church",
+          "valid_target_factions": ["church"],
+          "is_decoy": false,
+          "influence": 3,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Permanently adds +3 Church Influence and 0 Income to target's Base."
+        },
+        {
+          "id": "sabotage_02_illicit_arms_shipment",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 2,
+          "name": "Illicit Arms Shipment",
+          "copies": 3,
+          "target_column": "Army",
+          "valid_target_factions": ["army"],
+          "is_decoy": false,
+          "influence": 3,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Permanently adds +3 Army Influence and 0 Income to target's Base."
+        },
+        {
+          "id": "sabotage_03_bribed_guildmasters",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 3,
+          "name": "Bribed Guildmasters",
+          "copies": 3,
+          "target_column": "Merchants",
+          "valid_target_factions": ["merchants"],
+          "is_decoy": false,
+          "influence": 3,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Permanently adds +3 Merchant Influence and 0 Income to target's Base."
+        },
+        {
+          "id": "sabotage_04_foreign_agitators",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 4,
+          "name": "Foreign Agitators",
+          "copies": 3,
+          "target_column": "Any Faction",
+          "valid_target_factions": ["church", "merchants", "army"],
+          "is_decoy": false,
+          "influence": 2,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Permanently adds +2 Influence to chosen faction and 1 Instability Token."
+        },
+        {
+          "id": "sabotage_05_palace_rumor_mill",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 5,
+          "name": "Palace Rumor Mill",
+          "copies": 3,
+          "target_column": "Crown",
+          "valid_target_factions": ["crown"],
+          "is_decoy": false,
+          "influence": 0,
+          "authority_modifier": -2,
+          "income": 0,
+          "vp": 0,
+          "effect": "Reduces target's Crown Authority by -2 for the next 2 rounds."
+        },
+        {
+          "id": "sabotage_06_counterfeit_currency",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 6,
+          "name": "Counterfeit Currency",
+          "copies": 3,
+          "target_column": "Merchants",
+          "valid_target_factions": ["merchants"],
+          "is_decoy": false,
+          "influence": 2,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Adds +2 Merchant Influence and steals 3 Gold (returned to the Sabotage card owner's treasury at round end)."
+        },
+        {
+          "id": "sabotage_07_radical_firebrand",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 7,
+          "name": "Radical Firebrand",
+          "copies": 3,
+          "target_column": "Church or Army",
+          "valid_target_factions": ["church", "army"],
+          "is_decoy": false,
+          "influence": 3,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Adds +3 Influence to target column and target loses 1 Gold! Self-destructs at the end of the next round."
+        },
+        {
+          "id": "sabotage_08_harmless_envoy_decoy",
+          "set_number": 9,
+          "set_id": "sabotage_deck",
+          "card_type": "sabotage",
+          "number": 8,
+          "name": "Harmless Envoy (Decoy)",
+          "copies": 3,
+          "target_column": "Any",
+          "valid_target_factions": ["crown", "church", "merchants", "army"],
+          "is_decoy": true,
+          "influence": 0,
+          "authority_modifier": 0,
+          "income": 0,
+          "vp": 0,
+          "effect": "Bluff Card: Reveals with no negative effect; you keep your real Sabotage cards hidden in hand."
+        }
+      ]
+    },
+    {
+      "set_number": 10,
+      "id": "diplomacy_deck",
+      "name": "Fixed Diplomacy Deck",
+      "category": "shared_deck",
+      "total_cards": 12,
+      "unique_cards": 6,
+      "cards": [
+        {
+          "id": "diplomacy_01_non_aggression_pact",
+          "set_number": 10,
+          "set_id": "diplomacy_deck",
+          "card_type": "diplomacy",
+          "number": 1,
+          "name": "Non-Aggression Pact",
+          "copies": 2,
+          "diplomacy_type": "Mutual Treaty",
+          "cost": { "gold": 0 },
+          "tags": [],
+          "vp": 2,
+          "effect": "Neither you nor target opponent may plant Sabotage cards on each other for 3 rounds. Both gain +2 VP."
+        },
+        {
+          "id": "diplomacy_02_gold_for_science_accord",
+          "set_number": 10,
+          "set_id": "diplomacy_deck",
+          "card_type": "diplomacy",
+          "number": 2,
+          "name": "Gold-for-Science Accord",
+          "copies": 2,
+          "diplomacy_type": "Fixed Swap",
+          "cost": { "gold": 4 },
+          "tags": ["Science"],
+          "vp": 3,
+          "effect": "You pay target opponent 4 Gold; you gain +1 Science Tag and +3 VP, target keeps the 4 Gold."
+        },
+        {
+          "id": "diplomacy_03_mercenary_arms_contract",
+          "set_number": 10,
+          "set_id": "diplomacy_deck",
+          "card_type": "diplomacy",
+          "number": 3,
+          "name": "Mercenary Arms Contract",
+          "copies": 2,
+          "diplomacy_type": "Fixed Swap",
+          "cost": { "gold": 3 },
+          "tags": ["Military"],
+          "vp": 0,
+          "effect": "You pay target opponent 3 Gold; you gain +1 Military Tag and +2 Army Influence, target gains +3 Gold."
+        },
+        {
+          "id": "diplomacy_04_joint_trade_corridor",
+          "set_number": 10,
+          "set_id": "diplomacy_deck",
+          "card_type": "diplomacy",
+          "number": 4,
+          "name": "Joint Trade Corridor",
+          "copies": 2,
+          "diplomacy_type": "Mutual Treaty",
+          "cost": { "gold": 0 },
+          "tags": [],
+          "vp": 0,
+          "effect": "Both you and target opponent gain +2 Gold during every Phase 4 Income step for the rest of the game."
+        },
+        {
+          "id": "diplomacy_05_mercantile_embargo",
+          "set_number": 10,
+          "set_id": "diplomacy_deck",
+          "card_type": "diplomacy",
+          "number": 5,
+          "name": "Mercantile Embargo",
+          "copies": 2,
+          "diplomacy_type": "Hostile Action",
+          "cost": { "gold": 0 },
+          "tags": [],
+          "vp": 0,
+          "effect": "Target opponent loses 3 Gold immediately and cannot score Trade Tags next round."
+        },
+        {
+          "id": "diplomacy_06_sanction_of_the_crown",
+          "set_number": 10,
+          "set_id": "diplomacy_deck",
+          "card_type": "diplomacy",
+          "number": 6,
+          "name": "Sanction of the Crown",
+          "copies": 2,
+          "diplomacy_type": "Hostile Action",
+          "cost": { "gold": 0 },
+          "tags": [],
+          "vp": 0,
+          "effect": "Target opponent cannot draw from the Crown Deck next round and gains 1 Instability Token."
+        }
+      ]
+    },
+    {
+      "set_number": 11,
+      "id": "global_event_deck",
+      "name": "Global Event Deck",
+      "category": "shared_deck",
+      "total_cards": 12,
+      "unique_cards": 12,
+      "cards": [
+        {
+          "id": "event_01_royal_succession",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 1,
+          "name": "Royal Succession",
+          "copies": 1,
+          "is_succession": true,
+          "effect": "Monarchies/Sultanates: Lose 1 Crown Authority and gain 1 Instability unless you pay 4 Gold. Republics: Choose +2 Gold OR flip your Government card to its Veteran Directorate side!"
+        },
+        {
+          "id": "event_02_dynastic_succession",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 2,
+          "name": "Dynastic Succession",
+          "copies": 1,
+          "is_succession": true,
+          "effect": "Same as Royal Succession, except Theocracies and Non-State Entities also gain +3 Gold from political chaos."
+        },
+        {
+          "id": "event_03_continental_famine",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 3,
+          "name": "Continental Famine",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Every player must pay 3 Gold or gain 2 Instability Tokens. Players with 2+ Merchant buildings pay 1 Gold less."
+        },
+        {
+          "id": "event_04_scientific_enlightenment",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 4,
+          "name": "Scientific Enlightenment",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Players with Church Influence <= 3 gain +1 Science Tag and +2 VP. Players with Church Influence >= 5 gain 1 Instability."
+        },
+        {
+          "id": "event_05_religious_revival",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 5,
+          "name": "Religious Revival",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Every player must draw from the Church Deck in Phase 2 this round (or pay 4 Gold to opt out)."
+        },
+        {
+          "id": "event_06_border_skirmish",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 6,
+          "name": "Border Skirmish",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "The player(s) with the lowest Army Influence lose 3 Gold and gain 1 Instability. The player with the highest Army Influence gains +3 VP."
+        },
+        {
+          "id": "event_07_plague_outbreak",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 7,
+          "name": "Plague Outbreak",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Every player loses 1 Income this round. Players with 2+ Science Tags are immune and gain +2 VP."
+        },
+        {
+          "id": "event_08_golden_age_of_trade",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 8,
+          "name": "Golden Age of Trade",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Every player gains +2 Gold per Trade Tag in their Base."
+        },
+        {
+          "id": "event_09_peasant_uprising",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 9,
+          "name": "Peasant Uprising",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Any player currently in Unstable Equilibrium (any faction > Crown Authority) immediately gains 1 additional Instability Token."
+        },
+        {
+          "id": "event_10_diplomatic_summit",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 10,
+          "name": "Diplomatic Summit",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "All players may play a Diplomacy card from their hand as a free bonus action during Phase 3 this round."
+        },
+        {
+          "id": "event_11_treasury_audit",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 11,
+          "name": "Treasury Audit",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Players with 8 or more Gold must pay 3 Gold in taxes; players with 3 or fewer Gold receive a 3 Gold stimulus."
+        },
+        {
+          "id": "event_12_grand_jubilee",
+          "set_number": 11,
+          "set_id": "global_event_deck",
+          "card_type": "global_event",
+          "number": 12,
+          "name": "Grand Jubilee",
+          "copies": 1,
+          "is_succession": false,
+          "effect": "Every player removes 1 Instability Token and gains +2 Gold."
+        }
+      ]
+    }
+  ]
+}

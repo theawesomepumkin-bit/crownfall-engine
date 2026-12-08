@@ -1,0 +1,701 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crownfall.local/schemas/cards.schema.json",
+  "title": "Crownfall v2.0 Card Compendium Schema",
+  "description": "Validated schema for all 11 card sets (225 total physical cards) in Crownfall v2.0 — Balanced Edition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "game",
+    "edition",
+    "total_cards",
+    "sets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "game": {
+      "type": "string",
+      "const": "Crownfall"
+    },
+    "edition": {
+      "type": "string",
+      "const": "v2.0 — Balanced Edition"
+    },
+    "total_cards": {
+      "type": "integer",
+      "const": 225
+    },
+    "sets": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "$ref": "#/$defs/cardSet"
+      }
+    }
+  },
+  "$defs": {
+    "tag": {
+      "type": "string",
+      "enum": ["Civic", "Science", "Trade", "Military", "Piety"]
+    },
+    "faction": {
+      "type": "string",
+      "enum": ["crown", "church", "merchants", "army"]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "operator", "value"],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "enum": [
+            "crown_authority",
+            "church_influence",
+            "merchant_influence",
+            "army_influence",
+            "gold",
+            "income",
+            "total_buildings",
+            "science_tags",
+            "trade_tags",
+            "military_tags",
+            "piety_tags",
+            "civic_tags"
+          ]
+        },
+        "operator": {
+          "type": "string",
+          "enum": [">=", "<=", "==", ">", "<"]
+        },
+        "value": {
+          "type": "integer"
+        }
+      }
+    },
+    "thresholdSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "conditions"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "cardSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "set_number",
+        "id",
+        "name",
+        "category",
+        "total_cards",
+        "unique_cards",
+        "cards"
+      ],
+      "properties": {
+        "set_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "id": {
+          "type": "string",
+          "enum": [
+            "governments",
+            "traits",
+            "secret_objectives",
+            "crown_deck",
+            "church_deck",
+            "merchant_deck",
+            "army_deck",
+            "policy_deck",
+            "sabotage_deck",
+            "diplomacy_deck",
+            "global_event_deck"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "asymmetric_setup",
+            "faction_deck",
+            "shared_deck"
+          ]
+        },
+        "faction": {
+          "$ref": "#/$defs/faction"
+        },
+        "total_cards": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unique_cards": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/card"
+          }
+        }
+      }
+    },
+    "baseCardProps": {
+      "type": "object",
+      "required": ["id", "set_number", "set_id", "card_type", "name", "copies"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "set_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "set_id": {
+          "type": "string"
+        },
+        "card_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "copies": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "governmentCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "double_sided",
+            "is_non_state",
+            "regime_category",
+            "side_a",
+            "evolution_trigger",
+            "side_b"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 1 },
+            "set_id": { "const": "governments" },
+            "card_type": { "const": "government" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "name": { "type": "string" },
+            "copies": { "const": 1 },
+            "double_sided": { "const": true },
+            "is_non_state": { "type": "boolean" },
+            "regime_category": {
+              "type": "string",
+              "enum": ["republic", "sultanate", "monarchy", "theocracy", "non_state"]
+            },
+            "side_a": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "setup", "base_authority", "income", "ability"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "setup": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text", "starting_cards"],
+                  "properties": {
+                    "text": { "type": "string", "minLength": 1 },
+                    "starting_cards": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["faction", "count"],
+                        "properties": {
+                          "faction": { "$ref": "#/$defs/faction" },
+                          "count": { "type": "integer", "minimum": 1 }
+                        }
+                      }
+                    }
+                  }
+                },
+                "base_authority": { "type": "integer", "minimum": 1 },
+                "income": { "type": "integer", "minimum": 0 },
+                "ability": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "effect"],
+                  "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "effect": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            },
+            "evolution_trigger": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "timing", "event_triggers", "condition_groups"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "timing": { "type": "string", "minLength": 1 },
+                "cost_gold": { "type": "integer", "minimum": 0 },
+                "event_triggers": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "condition_groups": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "$ref": "#/$defs/condition" }
+                  }
+                }
+              }
+            },
+            "side_b": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "base_authority", "income", "ability"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "base_authority": { "type": "integer", "minimum": 1 },
+                "income": { "type": "integer", "minimum": 0 },
+                "ability": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "effect"],
+                  "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "effect": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "traitCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "starting_bonus",
+            "tags",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 2 },
+            "set_id": { "const": "traits" },
+            "card_type": { "const": "trait" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "name": { "type": "string" },
+            "copies": { "const": 1 },
+            "starting_bonus": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "gold", "tags", "extra_sabotage_cards"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "gold": { "type": "integer", "minimum": 0 },
+                "tags": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/tag" }
+                },
+                "extra_sabotage_cards": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/tag" }
+            },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "secretObjectiveCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "vp",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 3 },
+            "set_id": { "const": "secret_objectives" },
+            "card_type": { "const": "secret_objective" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "name": { "type": "string" },
+            "copies": { "const": 1 },
+            "vp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["formula", "max_vp"],
+              "properties": {
+                "formula": { "type": "string", "minLength": 1 },
+                "max_vp": { "type": ["integer", "null"] }
+              }
+            },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "factionAssetCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "faction",
+            "name",
+            "copies",
+            "cost",
+            "authority",
+            "influence",
+            "income",
+            "tags",
+            "vp",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "type": "integer", "enum": [4, 5, 6, 7] },
+            "set_id": {
+              "type": "string",
+              "enum": ["crown_deck", "church_deck", "merchant_deck", "army_deck"]
+            },
+            "card_type": { "const": "faction_asset" },
+            "faction": { "$ref": "#/$defs/faction" },
+            "name": { "type": "string" },
+            "copies": { "type": "integer", "minimum": 1 },
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gold"],
+              "properties": {
+                "gold": { "const": 0 }
+              }
+            },
+            "authority": { "type": "integer", "minimum": 0 },
+            "influence": { "type": "integer", "minimum": 0 },
+            "income": { "type": "integer" },
+            "tags": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/tag" }
+            },
+            "vp": { "type": "integer", "minimum": 0 },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "factionDisasterCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "faction",
+            "name",
+            "copies",
+            "threshold",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "type": "integer", "enum": [4, 5, 6, 7] },
+            "set_id": {
+              "type": "string",
+              "enum": ["crown_deck", "church_deck", "merchant_deck", "army_deck"]
+            },
+            "card_type": { "const": "faction_disaster" },
+            "faction": { "$ref": "#/$defs/faction" },
+            "name": { "type": "string" },
+            "copies": { "type": "integer", "minimum": 1 },
+            "threshold": { "$ref": "#/$defs/thresholdSpec" },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "policyCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "threshold",
+            "cost",
+            "tags",
+            "vp",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 8 },
+            "set_id": { "const": "policy_deck" },
+            "card_type": { "const": "policy" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 15 },
+            "name": { "type": "string" },
+            "copies": { "const": 3 },
+            "threshold": { "$ref": "#/$defs/thresholdSpec" },
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gold", "text", "chain_discount"],
+              "properties": {
+                "gold": { "type": "integer", "minimum": 0 },
+                "text": { "type": "string", "minLength": 1 },
+                "chain_discount": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "discounted_cost_gold", "building_ids", "text"],
+                  "properties": {
+                    "type": { "type": "string", "enum": ["free", "discount"] },
+                    "discount_amount_gold": { "type": "integer", "minimum": 1 },
+                    "discounted_cost_gold": { "type": "integer", "minimum": 0 },
+                    "building_ids": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": { "type": "string" }
+                    },
+                    "text": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["Civic", "Science", "Trade", "Military", "Piety", "Any"]
+              }
+            },
+            "vp": { "type": "integer", "minimum": 0 },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "sabotageCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "target_column",
+            "valid_target_factions",
+            "is_decoy",
+            "influence",
+            "authority_modifier",
+            "income",
+            "vp",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 9 },
+            "set_id": { "const": "sabotage_deck" },
+            "card_type": { "const": "sabotage" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "name": { "type": "string" },
+            "copies": { "const": 3 },
+            "target_column": { "type": "string", "minLength": 1 },
+            "valid_target_factions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/faction" }
+            },
+            "is_decoy": { "type": "boolean" },
+            "influence": { "type": "integer", "minimum": 0 },
+            "authority_modifier": { "type": "integer" },
+            "income": { "const": 0 },
+            "vp": { "const": 0 },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "diplomacyCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "diplomacy_type",
+            "cost",
+            "tags",
+            "vp",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 10 },
+            "set_id": { "const": "diplomacy_deck" },
+            "card_type": { "const": "diplomacy" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "name": { "type": "string" },
+            "copies": { "const": 2 },
+            "diplomacy_type": {
+              "type": "string",
+              "enum": ["Mutual Treaty", "Fixed Swap", "Hostile Action"]
+            },
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gold"],
+              "properties": {
+                "gold": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/tag" }
+            },
+            "vp": { "type": "integer", "minimum": 0 },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "globalEventCard": {
+      "allOf": [
+        { "$ref": "#/$defs/baseCardProps" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "set_number",
+            "set_id",
+            "card_type",
+            "number",
+            "name",
+            "copies",
+            "is_succession",
+            "effect"
+          ],
+          "properties": {
+            "id": { "type": "string" },
+            "set_number": { "const": 11 },
+            "set_id": { "const": "global_event_deck" },
+            "card_type": { "const": "global_event" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 12 },
+            "name": { "type": "string" },
+            "copies": { "const": 1 },
+            "is_succession": { "type": "boolean" },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "card": {
+      "oneOf": [
+        { "$ref": "#/$defs/governmentCard" },
+        { "$ref": "#/$defs/traitCard" },
+        { "$ref": "#/$defs/secretObjectiveCard" },
+        { "$ref": "#/$defs/factionAssetCard" },
+        { "$ref": "#/$defs/factionDisasterCard" },
+        { "$ref": "#/$defs/policyCard" },
+        { "$ref": "#/$defs/sabotageCard" },
+        { "$ref": "#/$defs/diplomacyCard" },
+        { "$ref": "#/$defs/globalEventCard" }
+      ]
+    }
+  }
+}
